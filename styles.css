@@ -1,0 +1,402 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(180deg, #fce4ec, #ffb6c1);
+    background-size: contain;
+    background-repeat: repeat-x;
+    background-position: top center;
+    font-family: 'Poppins', sans-serif;
+    color: #5a3a3a;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    position: relative;
+}
+
+.heart-bar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    background: rgba(245, 222, 179, 0.9);
+    border: 3px solid #b5651d;
+    padding: 8px;
+    border-radius: 9px;
+    display: flex;
+    gap: 6px;
+    image-rendering: pixelated;
+}
+
+.heart-segment {
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+    filter: grayscale(100%) brightness(0.8);
+}
+
+.heart-segment.filled {
+    content: url('heart.svg');
+    filter: none;
+}
+
+.cat {
+    position: absolute;
+    bottom: 45px;;
+    left: 50%;
+    transform: translateX(-50%) translateY(5px);
+    
+    width: 140px;           /* slightly bigger for better scaling */
+    height: 140px;          /* force consistent bounding box */
+    object-fit: contain;    /* prevents distortion */
+    
+    image-rendering: pixelated;
+    filter: drop-shadow(3px 3px 0px rgba(0, 0, 0, 0.5));
+}
+
+
+.heart {
+    position: absolute;
+    top: -40px;
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    filter: drop-shadow(2px 2px 2px rgba(255, 100, 100, 0.5));
+    z-index: 1;
+}
+
+.heart.collected, .heart.clear-out {
+    opacity: 0;
+    transform: scale(1.5);
+    filter: brightness(2);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+@keyframes glow {
+    0% { opacity: 1; transform: scale(1); filter: brightness(1); }
+    50% { opacity: 0.8; transform: scale(1.2); filter: brightness(1.5); }
+    100% { opacity: 0; transform: scale(1.5); filter: brightness(2); }
+}
+
+.heart.collected {
+    animation: glow 0.3s ease-out;
+    opacity: 0;
+    transform: scale(1.5);
+}
+
+.heart-icon {
+    width: 22px;
+    height: 22px;
+    image-rendering: pixelated;
+    vertical-align: middle;
+    margin: 0 4px;
+}
+
+.end-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(245, 222, 179, 0.9);
+    color: #5a3a3a;
+    border: 3px solid #b5651d;
+    font-size: 14px;
+    font-family: 'Press Start 2P', cursive;
+    padding: 15px;
+    border-radius: 5px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    letter-spacing: 1px;
+    width: fit-content;
+    max-width: 80%;
+}
+
+.end-message.visible {
+    opacity: 1;
+}
+
+.ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background: url('ground.png');
+    background-size: contain;
+    background-repeat: repeat-x;
+    image-rendering: pixelated;
+    z-index: 2;
+}
+
+.clouds {
+    position: absolute;
+    top: -500px;
+    left: 0;
+    width: 100%;
+    height: 450%;
+    background: url('clouds.png');
+    padding: 30px;
+    background-size: 60% auto;
+    background-repeat: repeat-x;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.flower {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 160px;
+    image-rendering: pixelated;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.flower.show {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+/* ===== FULL SCREEN MAGIC OVERLAY ===== */
+
+.envelope-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #ffc1d6 0%, #ff9ebc 60%, #ff7aa2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+    z-index: 20;
+}
+
+/* Fade in overlay */
+.envelope-overlay.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* ===== ENVELOPE ===== */
+
+.envelope {
+    width: 600px;          /* was 400px */
+    min-height: 420px;     /* gives breathing space */
+    background: #f5deb3;
+    position: relative;
+    border: 4px solid #b5651d;
+    transform: scale(0);
+    transition: transform 0.6s ease;
+    padding: 30px;
+}
+
+
+.envelope-overlay.show .envelope {
+    transform: scale(1);
+}
+
+/* Flap */
+.flap {
+    position: absolute;
+    top: -130px;
+    left: 0;
+    width: 100%;
+    height: 130px;
+    background: #eac38c;
+    border: 5px solid #b5651d;
+    border-bottom: none;
+    transform-origin: bottom;
+    transition: transform 1s ease;
+}
+
+.envelope-overlay.show .flap {
+    transform: rotateX(180deg);
+}
+
+/* ===== LETTER FULL SCREEN EXPAND ===== */
+
+.letter {
+    position: relative;
+    background: #fff8e7;
+    padding: 40px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 13px;
+    line-height: 1.8;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 1s ease 0.8s;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.letter p {
+    margin: 12px 0;
+}
+
+
+.envelope-overlay.show .letter {
+    opacity: 1;
+    transform: scale(1);
+}
+
+@keyframes swooshIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    40% {
+        transform: scale(1.3);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.envelope-overlay.show .envelope {
+    animation: swooshIn 0.7s ease forwards;
+}
+
+.click-hint {
+    font-size: 10px;
+    display: inline-block;
+    margin-top: 6px;
+    animation: pulseHint 1.5s infinite;
+}
+
+@keyframes pulseHint {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+.quest-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 182, 193, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+.quest-box {
+    background: #f5deb3;
+    border: 4px solid #b5651d;
+    padding: 30px;
+    width: 420px;
+    text-align: center;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.quest-box button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+    background: #ff9ebc;
+    border: 3px solid #b5651d;
+    cursor: pointer;
+}
+
+.quest-box button:hover {
+    background: #ffc1d6;
+}
+
+.quest-hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #f5deb3;
+    border: 3px solid #b5651d;
+    padding: 10px 15px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    z-index: 5;
+}
+
+.quest-hud.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.envelope {
+   overflow: visible; /* already there but keep it explicit */
+}
+
+/* Pixel You */
+.letter-avatar {
+    margin-top: 30px;
+    width: 120px;
+    image-rendering: pixelated;
+    animation: softFloat 3s ease-in-out infinite;
+}
+
+
+@keyframes softFloat {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0px); }
+}
+
+.character-select-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.character-box {
+    background: #e6cfa8;
+    border: 4px solid #a86b2d;
+    padding: 25px;
+    text-align: center;
+    font-family: 'Press Start 2P', cursive;
+    width: 400px;
+}
+
+.character-option {
+    margin: 20px 0;
+    padding: 10px;
+    border: 3px solid #a86b2d;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.character-option:hover {
+    transform: scale(1.05);
+}
+
+.hero-preview {
+    width: 120px;
+    image-rendering: pixelated;
+}
+
+#selectHeroBtn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #f58aa6;
+    border: 3px solid #a86b2d;
+    cursor: pointer;
+}

@@ -1,0 +1,10 @@
+body {
+  margin: 0;
+  background: #151531;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+}
+

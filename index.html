@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>♥</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="clouds"></div>
+
+    <!-- Heart Bar -->
+    <div class="heart-bar">
+        <img class="heart-segment" src="black-heart.svg">
+        <img class="heart-segment" src="black-heart.svg">
+        <img class="heart-segment" src="black-heart.svg">
+        <img class="heart-segment" src="black-heart.svg">
+        <img class="heart-segment" src="black-heart.svg">
+        <img class="heart-segment" src="black-heart.svg">
+        <img class="heart-segment" src="black-heart.svg">
+        <img class="heart-segment" src="black-heart.svg">
+        <img class="heart-segment" src="black-heart.svg"> 
+    </div>
+
+   
+<!-- End Message -->
+<div id="endMessage" class="end-message">
+    You always catch my heart every time it's falling 
+    and put it back in the right place.
+
+    <br><br>
+
+    Thanks for helping Sushi.  
+    Now here's a peony for you.  
+
+    <br><br>
+
+    <span class="click-hint">(pls click it)</span>
+</div>
+
+
+<div id="envelopeOverlay" class="envelope-overlay">
+    <div class="envelope">
+        <div class="flap"></div>
+       <div class="letter">
+                <p>Francine,</p>
+
+                <p>
+                the same way that song once made my chest feel different,
+                you still do.
+                </p>
+
+                <p>
+                i painted you a peony once.
+                now i made one in code.
+                </p>
+
+                <p>
+                i don’t really know what that says about me,
+                except maybe that i like finding ways
+                to give it again.
+                </p>
+
+                <p>
+                real peonies don’t survive well here.
+                but this one does.
+                and it’s yours.
+                </p>
+
+                <p>
+                I love you!
+                </p>
+
+                <p>Happy Valentine’s Day.🌸</p>
+
+                <p> your eros </p>
+
+                 <img src="assets/pixel-you.png" class="letter-avatar" alt="pixel you">
+            </div>
+  
+    </div>
+</div>
+
+<!-- Ground -->
+<div class="ground"></div>
+
+<!-- Flower Reward -->
+<img id="flower" src="flower.gif" class="flower">
+
+<div id="questOverlay" class="quest-overlay">
+    <div class="quest-box">
+        <h2>🐾 Quest Start</h2>
+        <p>
+            Oh no… Eros' heart is falling from the sky! 💔
+        </p>
+        <p>
+            Sushi looks worried.
+            Help Sushi catch the hearts before they disappear!
+        </p>
+        <button id="startQuest">Help Sushi</button>
+    </div>
+</div>
+
+<div id="characterSelectOverlay" class="character-select-overlay">
+    <div class="character-box">
+        <h2>Choose a Hero</h2>
+        <p>
+            Only one person can save Eros.
+        </p>
+
+        <div class="character-option" id="heroOption">
+            <img src="assets/chibi-her.png" class="hero-preview">
+            <div class="hero-info">
+                <h3>Francine</h3>
+                <p>The only one who can save Eros 💖</p>
+            </div>
+        </div>
+
+        <button id="selectHeroBtn">Select</button>
+    </div>
+</div>
+
+
+<div id="questHUD" class="quest-hud">
+    🐾 Quest: Help Sushi catch Eros' falling hearts!
+</div>
+
+
+    <!-- Cat -->
+    <img src="cat-sitting.gif" alt="Sushi the Cat" class="cat">
+
+
+    <!-- Audio -->
+    <audio id="bgMusic" src="assets/bgmusic.mp3" loop></audio>
+    <audio id="catchSound" src="assets/heart-catch.mp3"></audio>
+    <audio id="victorySound" src="assets/victory.mp3"></audio>
+    <audio id="bgLetterMusic" src="assets/music.mp3" preload="auto"></audio>
+
+     <script src="script.js"></script>
+
+</body>
+</html>
